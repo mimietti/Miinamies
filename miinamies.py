@@ -173,7 +173,11 @@ def main():
     player_pos = (0, 0)
     move_count = 0
     min_path = shortest_path_length(board)
-    jumps = 3
+    # Hyppyjen määrä: 3 hyppyä 10x10 asti, sen jälkeen suhteessa miinojen määrään
+    if SIZE <= 10:
+        jumps = 3
+    else:
+        jumps = max(3, MINES // 10)
     print(f"Miinoja laudalla yhteensä: {MINES}\n")
     while True:
         os.system('cls')  # Tyhjennä ruutu Windowsissa
